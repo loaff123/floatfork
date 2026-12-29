@@ -1,0 +1,873 @@
+{
+  "seed": 4048023627,
+  "groups": [
+    "single",
+    "largeOnly",
+    "mixed",
+    "smallAndNote",
+    "split",
+    "irregular"
+  ],
+  "sizes": [
+    3,
+    4,
+    5
+  ],
+  "warmups": 36,
+  "design": "Balanced paired synthetic jobs, 30 per group and size. Six planner orders and both audit orders equally represented. Single thread, no time cutoffs.",
+  "measures": "Adaptive vs separate unrestricted minimum-piece reserves and optimal fixed per-type payouts for opening stock. Adaptive and myopic audits both start with the adaptive minimum. Count states once per audit. Failure orders use zero-based type indices.",
+  "timing": "Planning includes enumeration. Audits count all reachable nonterminal states until a failed payout ends its branch. Stress times prepare only. Peak RSS includes the whole run.",
+  "all": {
+    "cases": 540,
+    "lowerOpeningValue": 313,
+    "equalValue": 227,
+    "fewerOpeningPieces": 206,
+    "moreOpeningPieces": 24,
+    "maxValueSaved": 16,
+    "lowerThanFixed": 158,
+    "maxGainOverFixed": 7,
+    "myopicFails": 4,
+    "adaptiveStates": 10363,
+    "myopicStates": 10347
+  },
+  "byGroup": {
+    "single": {
+      "cases": 90,
+      "lowerOpeningValue": 0,
+      "equalValue": 90,
+      "fewerOpeningPieces": 0,
+      "moreOpeningPieces": 0,
+      "maxValueSaved": 0,
+      "lowerThanFixed": 0,
+      "maxGainOverFixed": 0,
+      "myopicFails": 0,
+      "adaptiveStates": 1431,
+      "myopicStates": 1431
+    },
+    "largeOnly": {
+      "cases": 90,
+      "lowerOpeningValue": 0,
+      "equalValue": 90,
+      "fewerOpeningPieces": 0,
+      "moreOpeningPieces": 0,
+      "maxValueSaved": 0,
+      "lowerThanFixed": 0,
+      "maxGainOverFixed": 0,
+      "myopicFails": 0,
+      "adaptiveStates": 1466,
+      "myopicStates": 1466
+    },
+    "mixed": {
+      "cases": 90,
+      "lowerOpeningValue": 62,
+      "equalValue": 28,
+      "fewerOpeningPieces": 29,
+      "moreOpeningPieces": 6,
+      "maxValueSaved": 9,
+      "lowerThanFixed": 32,
+      "maxGainOverFixed": 3,
+      "myopicFails": 0,
+      "adaptiveStates": 1761,
+      "myopicStates": 1761
+    },
+    "smallAndNote": {
+      "cases": 90,
+      "lowerOpeningValue": 87,
+      "equalValue": 3,
+      "fewerOpeningPieces": 47,
+      "moreOpeningPieces": 10,
+      "maxValueSaved": 7,
+      "lowerThanFixed": 53,
+      "maxGainOverFixed": 1,
+      "myopicFails": 4,
+      "adaptiveStates": 1638,
+      "myopicStates": 1622
+    },
+    "split": {
+      "cases": 90,
+      "lowerOpeningValue": 80,
+      "equalValue": 10,
+      "fewerOpeningPieces": 63,
+      "moreOpeningPieces": 4,
+      "maxValueSaved": 16,
+      "lowerThanFixed": 32,
+      "maxGainOverFixed": 5,
+      "myopicFails": 0,
+      "adaptiveStates": 1939,
+      "myopicStates": 1939
+    },
+    "irregular": {
+      "cases": 90,
+      "lowerOpeningValue": 84,
+      "equalValue": 6,
+      "fewerOpeningPieces": 67,
+      "moreOpeningPieces": 4,
+      "maxValueSaved": 16,
+      "lowerThanFixed": 41,
+      "maxGainOverFixed": 7,
+      "myopicFails": 0,
+      "adaptiveStates": 2128,
+      "myopicStates": 2128
+    }
+  },
+  "examples": {
+    "biggestAdaptiveGain": {
+      "job": {
+        "denoms": [
+          1,
+          3,
+          4,
+          10,
+          20
+        ],
+        "sales": [
+          [
+            10,
+            [
+              1,
+              3,
+              3,
+              10
+            ],
+            1
+          ],
+          [
+            11,
+            [
+              1,
+              4,
+              10
+            ],
+            1
+          ],
+          [
+            2,
+            [
+              3,
+              4
+            ],
+            1
+          ],
+          [
+            5,
+            [
+              4,
+              4
+            ],
+            1
+          ],
+          [
+            9,
+            [
+              1,
+              1,
+              3,
+              10
+            ],
+            1
+          ]
+        ]
+      },
+      "group": "irregular",
+      "opening": [
+        3,
+        1,
+        1,
+        0,
+        0
+      ],
+      "baseline": [
+        1,
+        4,
+        3,
+        0,
+        0
+      ],
+      "savings": 15,
+      "committed": {
+        "amount": 17,
+        "stock": [
+          4,
+          3,
+          1,
+          0,
+          0
+        ],
+        "payouts": [
+          [
+            1,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "gainOverFixed": 7,
+      "visits": {
+        "adaptive": {
+          "states": 69,
+          "witness": null
+        },
+        "myopic": {
+          "states": 69,
+          "witness": null
+        }
+      }
+    },
+    "biggestSaving": {
+      "job": {
+        "denoms": [
+          1,
+          3,
+          4,
+          10,
+          20
+        ],
+        "sales": [
+          [
+            18,
+            [
+              4,
+              4,
+              4,
+              10
+            ],
+            1
+          ],
+          [
+            13,
+            [
+              3,
+              4,
+              10
+            ],
+            1
+          ],
+          [
+            16,
+            [
+              4,
+              10,
+              10
+            ],
+            1
+          ],
+          [
+            9,
+            [
+              4,
+              10
+            ],
+            1
+          ],
+          [
+            8,
+            [
+              1,
+              1,
+              3,
+              10
+            ],
+            1
+          ]
+        ]
+      },
+      "group": "irregular",
+      "opening": [
+        1,
+        1,
+        2,
+        0,
+        0
+      ],
+      "baseline": [
+        1,
+        1,
+        6,
+        0,
+        0
+      ],
+      "savings": 16,
+      "committed": {
+        "amount": 16,
+        "stock": [
+          1,
+          1,
+          3,
+          0,
+          0
+        ],
+        "payouts": [
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            1,
+            0,
+            0
+          ]
+        ]
+      },
+      "gainOverFixed": 4,
+      "visits": {
+        "adaptive": {
+          "states": 38,
+          "witness": null
+        },
+        "myopic": {
+          "states": 38,
+          "witness": null
+        }
+      }
+    },
+    "noGain": {
+      "job": {
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20
+        ],
+        "sales": [
+          [
+            20,
+            20,
+            1
+          ],
+          [
+            14,
+            20,
+            1
+          ],
+          [
+            5,
+            5,
+            1
+          ]
+        ]
+      },
+      "group": "single",
+      "opening": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "baseline": [
+        1,
+        0,
+        1,
+        0,
+        0
+      ],
+      "savings": 0,
+      "committed": {
+        "amount": 6,
+        "stock": [
+          1,
+          0,
+          1,
+          0,
+          0
+        ],
+        "payouts": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "gainOverFixed": 0,
+      "visits": {
+        "myopic": {
+          "states": 7,
+          "witness": null
+        },
+        "adaptive": {
+          "states": 7,
+          "witness": null
+        }
+      }
+    },
+    "failure": {
+      "job": {
+        "denoms": [
+          1,
+          2,
+          5,
+          10,
+          20
+        ],
+        "sales": [
+          [
+            21,
+            [
+              2,
+              20
+            ],
+            1
+          ],
+          [
+            21,
+            [
+              1,
+              20
+            ],
+            1
+          ],
+          [
+            7,
+            [
+              2,
+              10
+            ],
+            1
+          ],
+          [
+            15,
+            [
+              1,
+              20
+            ],
+            1
+          ],
+          [
+            7,
+            [
+              1,
+              10
+            ],
+            1
+          ]
+        ]
+      },
+      "group": "smallAndNote",
+      "opening": [
+        1,
+        4,
+        1,
+        0,
+        0
+      ],
+      "baseline": [
+        2,
+        2,
+        2,
+        0,
+        0
+      ],
+      "savings": 2,
+      "committed": {
+        "amount": 15,
+        "stock": [
+          3,
+          1,
+          2,
+          0,
+          0
+        ],
+        "payouts": [
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "gainOverFixed": 1,
+      "visits": {
+        "adaptive": {
+          "states": 44,
+          "witness": null
+        },
+        "myopic": {
+          "states": 41,
+          "witness": {
+            "order": [
+              3,
+              0,
+              2
+            ],
+            "failedStock": [
+              0,
+              5,
+              0,
+              0,
+              2
+            ],
+            "change": 5
+          }
+        }
+      }
+    },
+    "morePieces": {
+      "job": {
+        "denoms": [
+          1,
+          3,
+          4,
+          10,
+          20
+        ],
+        "sales": [
+          [
+            9,
+            [
+              1,
+              3,
+              4,
+              4
+            ],
+            1
+          ],
+          [
+            1,
+            [
+              1,
+              4
+            ],
+            1
+          ],
+          [
+            3,
+            [
+              1,
+              1,
+              1,
+              1
+            ],
+            1
+          ]
+        ]
+      },
+      "group": "irregular",
+      "opening": [
+        3,
+        1,
+        0,
+        0,
+        0
+      ],
+      "baseline": [
+        1,
+        1,
+        1,
+        0,
+        0
+      ],
+      "savings": 2,
+      "committed": {
+        "amount": 6,
+        "stock": [
+          3,
+          1,
+          0,
+          0,
+          0
+        ],
+        "payouts": [
+          [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0
+          ]
+        ]
+      },
+      "gainOverFixed": 0,
+      "visits": {
+        "adaptive": {
+          "states": 8,
+          "witness": null
+        },
+        "myopic": {
+          "states": 8,
+          "witness": null
+        }
+      }
+    }
+  },
+  "stress": {
+    "job": {
+      "denoms": [
+        1,
+        2,
+        5,
+        10,
+        20,
+        50
+      ],
+      "sales": [
+        [
+          9,
+          [
+            1,
+            10
+          ],
+          2
+        ],
+        [
+          9,
+          [
+            2,
+            10
+          ],
+          2
+        ],
+        [
+          11,
+          [
+            5,
+            10
+          ],
+          2
+        ],
+        [
+          15,
+          20,
+          2
+        ],
+        [
+          19,
+          [
+            1,
+            20
+          ],
+          2
+        ],
+        [
+          48,
+          [
+            2,
+            50
+          ],
+          2
+        ]
+      ]
+    },
+    "opening": [
+      2,
+      9,
+      2,
+      0,
+      0,
+      0
+    ],
+    "frontLength": 36,
+    "stats": {
+      "pairs": 828202,
+      "checks": 3054925,
+      "states": 729
+    },
+    "audit": {
+      "states": 763,
+      "witness": null
+    }
+  },
+  "refused": {
+    "denoms": [
+      1,
+      2,
+      5,
+      10,
+      20,
+      50
+    ],
+    "sales": [
+      [
+        9,
+        [
+          1,
+          10
+        ],
+        2
+      ],
+      [
+        9,
+        [
+          2,
+          10
+        ],
+        2
+      ],
+      [
+        11,
+        [
+          5,
+          10
+        ],
+        2
+      ],
+      [
+        15,
+        20,
+        2
+      ],
+      [
+        15,
+        [
+          1,
+          20
+        ],
+        2
+      ],
+      [
+        45,
+        [
+          2,
+          50
+        ],
+        2
+      ]
+    ]
+  },
+  "ms": {
+    "reserve": {
+      "p50": 0.01118,
+      "p95": 0.02887,
+      "max": 0.92698
+    },
+    "fixed": {
+      "p50": 0.02651,
+      "p95": 0.35287,
+      "max": 1.13435
+    },
+    "adaptive": {
+      "p50": 0.70213,
+      "p95": 9.30808,
+      "max": 37.97038
+    },
+    "myopicAudit": {
+      "p50": 0.05323,
+      "p95": 0.22257,
+      "max": 1.17083
+    },
+    "adaptiveAudit": {
+      "p50": 0.08916,
+      "p95": 0.47268,
+      "max": 4.24221
+    },
+    "stress": 424.41155
+  },
+  "rssKiB": 80808
+}

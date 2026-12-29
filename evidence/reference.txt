@@ -1,0 +1,1 @@
+PASS: 12 fixtures, 480 seeded jobs, 845 minimal drawers, 19173 action probes, 1952 refusals, 15 payouts differing from immediate, 7 corruptions caught.
