@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>FloatFork · Cash drawer rehearsal</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<strong><svg width="35" height="35" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#154735"/><path d="M7 10h22M7 17h13M7 24h7" stroke="#ffda77" stroke-width="4"/><circle cx="25" cy="24" r="6" fill="#fff4cb"/></svg>FloatFork</strong>
+<button id="help" data-t="Guide|指南"></button><button id="lang">简体中文</button></div></header>
+<main class="wrap">
+<div class="bar intro">
+<div><div id="tag" class="cap"></div><h1 data-t="Cash drawer rehearsal|开摊找零演练"></h1></div>
+<button id="reset" data-t="Stall example|摊位样例" disabled></button>
+<button id="edit" class="dark" data-t="Edit batch|编辑交易" disabled></button></div>
+<p id="error" role="alert"></p>
+<div id="work" hidden>
+<section class="till">
+<div class="totals">
+<div><div class="cap" data-t="Opening top-up|开摊补款"></div><strong id="cost"></strong><p id="extra"></p></div>
+<div><div class="cap" data-t="In drawer now|当前现金"></div><strong id="total"></strong><p id="balance"></p></div>
+</div>
+<div id="bins"></div>
+</section>
+<div class="bar options"><label for="choice" data-t="Opening mix|备款组合"></label><select id="choice"></select><span id="compare"></span></div>
+<div class="grid">
+<section class="card">
+<div class="bar"><h2 data-t="Who arrives next?|下一位顾客"></h2><span id="progress"></span></div>
+<p data-t="Select any remaining sale. Give change first, then put the payment in the drawer.|任选一笔剩余交易。先从钱箱找零，再将顾客付款入箱。"></p>
+<div class="labels"><span data-t="Sale|交易"></span><span data-t="Price|售价"></span><span data-t="Paid with|实付组合"></span><span data-t="Change|应找"></span><span data-t="Left|剩余"></span></div>
+<div id="orders"></div>
+<div class="bar nav"><button id="undo" data-t="↶ Undo|↶ 撤销"></button><button id="restart" data-t="Start over|重新演练"></button><span id="trace"></span></div>
+</section>
+<section class="card slip">
+<div role="status" id="detail"></div>
+<button id="serve" class="dark"></button>
+</section>
+</div>
+<section class="card export"><div class="bar"><h2 data-t="Checkpoints|演练进度"></h2>
+<input id="file" aria-label="JSON" type="file" accept=".json" hidden><button id="restore" data-t="Restore report|恢复报告"></button>
+<button id="job" data-t="Input JSON|输入 JSON"></button><button id="report" data-t="Report JSON|报告 JSON"></button><button id="csv" class="dark" data-t="Next sales CSV|下一笔方案 CSV"></button></div>
+<p id="restored" role="status"></p><p data-t="The CSV lists alternatives for the next sale only. Recalculate after each sale. Amounts use your chosen unit.|CSV 仅列当前状态下各笔可能交易的找零方法。每笔完成后须重新计算。金额以自选单位计。"></p></section>
+</div>
+<footer><span data-t="Local calculation · No data upload · Fixed batch only|浏览器计算 · 数据不上传 · 仅覆盖给定批次"></span> · <a href="./LICENSE" data-t="MIT licence|MIT 许可"></a></footer>
+</main>
+<dialog id="guide" aria-labelledby="guideTitle"><h2 id="guideTitle" data-t="How to rehearse|演练方法"></h2>
+<p data-t="List a short batch of known prices and payments in any one unit. The example uses whole dollars. Only arrival order is unknown. A change in tender or batch requires a new plan.|给出一小批已知售价和付款组合的交易。单位需一致，样例以整元计。只有到达顺序未知。实付组合或交易变化时需要重新规划。"></p>
+<p data-t="The first mix adds the least cash to your existing stock, then the fewest pieces. Each mix covers a minimal drawer. Extras stay in the till. The numbers after “need” are the minimum counts in denomination order. Changing mix resets the rehearsal.|第一种组合先使补款金额最少，再使补款件数最少。每个组合覆盖一种最小备款，多余现金留在钱箱。“需”后按面额顺序列出最低件数。换组合会重置演练。"></p>
+<p data-t="Select a sale to see a payout that keeps every remaining order possible. An orange note shows how paying with the fewest pieces right now can fail later. Ties favour fewer of the smallest denomination first, then the next smallest. Serve updates the drawer. Undo to try another branch.|选择顾客查看保证后续任意顺序都能继续的找零方案。橙色提示展示只图当前少找几件可能发生的失败。件数相同时，从小面额起逐项优先少用。完成交易会更新钱箱，撤销可尝试其他顺序。"></p>
+<p data-t="Payment stays separate until change is counted. No exchange, rounding, credit or restocking during the batch. A box with no feasible payout or a search beyond the work limit returns an error. Download Report JSON before refreshing. Restore report checks and replays that file, replacing your current progress.|找零完成前，顾客付款放在钱箱外。不允许换钱、舍入、赊账或中途补款。无法精确找零或超出计算预算时会报错。刷新前请下载报告 JSON。“恢复报告”会复算该文件并替换当前进度。"></p>
+<button id="close" data-t="Close|关闭"></button></dialog>
+<dialog id="editor" aria-labelledby="editorTitle"><h2 id="editorTitle" data-t="Edit batch|编辑交易"></h2>
+<form id="form" novalidate>
+<label><span data-t="Denominations · ascending|面额 · 升序"></span><input id="denoms" maxlength="80"></label>
+<p data-t="2–6 whole values from 1 to 10000, separated by commas. Use cents for fractional prices.|2 至 6 个面额，逗号分隔，整数 1 至 10000。非整元价格可统一用分。"></p>
+<label><span data-t="Pieces already in drawer · same order|已有件数 · 按面额顺序"></span><input id="stock" maxlength="80"></label>
+<p data-t="0–10000 per denomination. Leave blank for an empty drawer.|各面额 0 至 10000 件。空钱箱可留空。"></p>
+<label><span data-t="Price, payment, quantity|售价，付款，笔数"></span><textarea id="data" rows="6" maxlength="500" spellcheck="false"></textarea></label>
+<p data-t="Example 7, 2+10, 1 means one sale for 7 paid with 2 and 10. Use one line per type, up to 6 types, 12 sales and 6 payment pieces per sale. Positive prices only.|例如 7, 2+10, 1 表示售价 7，付 2 和 10 各一件，共一笔。每行一种，英文逗号分隔。最多 6 种、共 12 笔，每笔最多付 6 件。售价须为正。"></p>
+<p id="invalid" role="alert"></p><div class="bar"><button type="button" id="cancel" data-t="Cancel|取消"></button><button id="apply" class="dark" data-t="Plan batch|计算备款"></button></div>
+</form></dialog>
+</body></html>
