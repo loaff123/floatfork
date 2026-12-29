@@ -1,6 +1,6 @@
 # FloatFork
 
-[简体中文](#简体中文)
+[Open FloatFork](https://loaff123.github.io/floatfork/) · [简体中文](#简体中文)
 
 A customer buys a $4 item and hands over $10. Give them $5 and $1 and the next customer could be stuck. In this example three $2 coins keep every order possible.
 
